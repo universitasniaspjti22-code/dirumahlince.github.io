@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Layanan & Program - Website Resmi Sekolah</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #1e40af;
+            --primary-dark: #1e3a8a;
+            --secondary: #f59e0b;
+            --accent: #10b981;
+            --dark: #0f172a;
+            --light: #f8fafc;
+            --gray: #64748b;
+            --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #ffffff;
+            color: var(--dark);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.05);
+            padding: 15px 0;
+            transition: var(--transition);
+        }
+
+        .navbar-brand {
+            font-weight: 800;
+            font-size: 1.5rem;
+            color: var(--primary) !important;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .navbar-brand i {
+            font-size: 1.8rem;
+            color: var(--secondary);
+        }
+
+        .nav-link {
+            font-weight: 500;
+            color: var(--dark) !important;
+            margin: 0 8px;
+            padding: 8px 16px !important;
+            border-radius: 8px;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--primary) !important;
+            background: rgba(30, 64, 175, 0.08);
+        }
+
+        .btn-ppdb {
+            background: linear-gradient(135deg, var(--secondary), #d97706);
+            color: #fff !important;
+            font-weight: 600;
+            padding: 10px 24px !important;
+            border-radius: 50px;
+            box-shadow: 0 4px 15px rgba(245, 158, 11, 0.3);
+        }
+
+        .btn-ppdb:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(245, 158, 11, 0.4);
+            color: #fff !important;
+        }
+
+        /* PAGE TITLE */
+        #page-title {
+            padding: 140px 0 60px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: #fff;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        #page-title::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        #page-title h1 {
+            font-weight: 800;
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        #page-title p {
+            font-size: 1.1rem;
+            opacity: 0.95;
+            max-width: 600px;
+            margin: 0 auto 20px;
+            position: relative;
+        }
+
+        .breadcrumb {
+            justify-content: center;
+            background: transparent;
+            position: relative;
+        }
+
+        .breadcrumb-item a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .breadcrumb-item a:hover {
+            color: #fff;
+        }
+
+        .breadcrumb-item.active {
+            color: var(--secondary);
+            font-weight: 600;
+        }
+
+        .breadcrumb-item + .breadcrumb-item::before {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        /* SECTION TITLE */
+        .section-title {
+            margin-bottom: 40px;
+        }
+
+        .section-title h2 {
+            font-weight: 800;
+            font-size: 2.2rem;
+            color: var(--dark);
+            margin-bottom: 10px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 2px;
+        }
+
+        .section-title.text-center h2::after {
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* EDUCATION PROGRAM */
+        #education-program {
+            padding: 80px 0;
+            background: #fff;
+        }
+
+        .card-pattern {
+            background: #fff;
+            padding: 40px 30px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.06);
+            border: 1px solid #f1f5f9;
+            transition: var(--transition);
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-pattern::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            transform: scaleX(0);
+            transition: var(--transition);
+        }
+
+        .card-pattern:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-pattern:hover::before {
+            transform: scaleX(1);
+        }
+
+        .card-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #eff6ff, #dbeafe);
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 1.8rem;
+            color: var(--primary);
+            transition: var(--transition);
+        }
+
+        .card-pattern:hover .card-icon {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: #fff;
+            transform: rotateY(360deg);
+        }
+
+        .card-pattern h3 {
+            font-weight: 700;
+            font-size: 1.3rem;
+            margin-bottom: 12px;
+            color: var(--dark);
+        }
+
+        .card-pattern p {
+            color: var(--gray);
+            font-size: 0.95rem;
+            margin: 0;
+        }
+
+        /* DEPARTMENTS */
+        #departments {
+            padding: 80px 0;
+            background: #f8fafc;
+        }
+
+        .dept-card {
+            background: #fff;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.06);
+            border: 1px solid #f1f5f9;
+            transition: var(--transition);
+            height: 100%;
+        }
+
+        .dept-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .dept-img {
+            height: 200px;
+            background: linear-gradient(135deg, #dbeafe, #bfdbfe);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.5rem;
+            color: var(--primary);
+            transition: var(--transition);
+        }
+
+        .dept-card:hover .dept-img {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: #fff;
+        }
+
+        .dept-body {
+            padding: 25px;
+            text-align: center;
+        }
+
+        .dept-body h3 {
+            font-weight: 700;
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+
+        .dept-body p {
+            color: var(--gray);
+            font-size: 0.95rem;
+            margin: 0;
+        }
+
+        /* LABORATORY */
+        #laboratory {
+            padding: 80px 0;
+            background: #fff;
+        }
+
+        .lab-card {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: var(--transition);
+            height: 100%;
+        }
+
+        .lab-card img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .lab-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(15, 23, 42, 0.9), transparent);
+            padding: 60px 25px 25px;
+            transition: var(--transition);
+        }
+
+        .lab-overlay h3 {
+            color: #fff;
+            font-weight: 700;
+            margin-bottom: 8px;
+            transform: translateY(10px);
+            transition: var(--transition);
+        }
+
+        .lab-overlay p {
+            color: rgba(255, 255, 255, 0.85);
+            margin: 0;
+            font-size: 0.95rem;
+            transform: translateY(10px);
+            transition: var(--transition);
+            transition-delay: 0.1s;
+        }
+
+        .lab-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .lab-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .lab-card:hover .lab-overlay h3,
+        .lab-card:hover .lab-overlay p {
+            transform: translateY(0);
+        }
+
+        /* LIBRARY */
+        #library {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #eff6ff, #dbeafe);
+        }
+
+        .library-img {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+        }
+
+        .library-img:hover {
+            transform: scale(1.02);
+        }
+
+        .library-text {
+            font-size: 1.05rem;
+            color: var(--gray);
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .feature-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .feature-list li {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 0;
+            color: var(--dark);
+            font-weight: 500;
+            border-bottom: 1px solid rgba(30, 64, 175, 0.1);
+        }
+
+        .feature-list li:last-child {
+            border-bottom: none;
+        }
+
+        .feature-list li i {
+            color: var(--accent);
+            font-size: 1.2rem;
+        }
+
+        /* EXTRACURRICULAR */
+        #extracurricular {
+            padding: 80px 0;
+            background: #fff;
+        }
+
+        .extra-item {
+            background: #fff;
+            padding: 30px 15px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.06);
+            border: 1px solid #f1f5f9;
+            transition: var(--transition);
+            height: 100%;
+        }
+
+        .extra-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+            border-color: rgba(30, 64, 175, 0.1);
+        }
+
+        .extra-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #eff6ff, #dbeafe);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            font-size: 1.5rem;
+            color: var(--primary);
+            transition: var(--transition);
+        }
+
+        .extra-item:hover .extra-icon {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: #fff;
+        }
+
+        .extra-item h4 {
+            font-weight: 600;
+            font-size: 1rem;
+            color: var(--dark);
+            margin: 0;
+        }
+
+        /* PPDB */
+        #ppdb {
+            padding: 100px 0;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            text-align: center;
+            color: #fff;
+            position: relative;
+            overflow: hidden;
+        }
+
+        #ppdb::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        #ppdb h2 {
+            font-weight: 800;
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        #ppdb p {
+            font-size: 1.1rem;
+            opacity: 0.95;
+            margin-bottom: 30px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            position: relative;
+        }
+
+        .btn-cta {
+            background: linear-gradient(135deg, var(--secondary), #d97706);
+            color: #fff;
+            padding: 16px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            display: inline-block;
+            transition: var(--transition);
+            box-shadow: 0 4px 20px rgba(245, 158, 11, 0.3);
+            position: relative;
+            border: none;
+        }
+
+        .btn-cta:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 30px rgba(245, 158, 11, 0.4);
+            color: #fff;
+        }
+
+        /* E-LEARNING */
+        #elearning {
+            padding: 80px 0;
+            background: #f8fafc;
+        }
+
+        .elearning-card {
+            background: #fff;
+            padding: 50px 40px;
+            border-radius: 24px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            text-align: center;
+            border: 1px solid #f1f5f9;
+            transition: var(--transition);
+        }
+
+        .elearning-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.12);
+        }
+
+        .elearning-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            font-size: 2.2rem;
+            color: #fff;
+            box-shadow: 0 10px 30px rgba(30, 64, 175, 0.3);
+        }
+
+        .elearning-card h3 {
+            font-weight: 700;
+            font-size: 1.5rem;
+            margin-bottom: 12px;
+            color: var(--dark);
+        }
+
+        .elearning-card p {
+            color: var(--gray);
+            margin-bottom: 25px;
+            font-size: 1rem;
+        }
+
+        .btn-elearning {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: #fff;
+            padding: 14px 32px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            transition: var(--transition);
+            box-shadow: 0 4px 20px rgba(30, 64, 175, 0.3);
+        }
+
+        .btn-elearning:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(30, 64, 175, 0.4);
+            color: #fff;
+        }
+
+        /* SCHOLARSHIP */
+        #scholarship {
+            padding: 80px 0;
+            background: #fff;
+        }
+
+        .scholarship-card {
+            background: #fff;
+            padding: 40px 30px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.06);
+            border: 1px solid #f1f5f9;
+            transition: var(--transition);
+            height: 100%;
+        }
+
+        .scholarship-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .scholarship-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 1.8rem;
+            color: #fff;
+            transition: var(--transition);
+        }
+
+        .icon-prestasi {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            box-shadow: 0 8px 25px rgba(245, 158, 11, 0.3);
+        }
+
+        .icon-bantuan {
+            background: linear-gradient(135deg, #10b981, #059669);
+            box-shadow: 0 8px 25px rgba(16, 185, 129, 0.3);
+        }
+
+        .scholarship-card:hover .scholarship-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .scholarship-card h3 {
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+
+        .scholarship-card p {
+            color: var(--gray);
+            font-size: 0.95rem;
+            margin: 0;
+        }
+
+        /* COUNSELING */
+        #counseling {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #eff6ff, #dbeafe);
+        }
+
+        .counseling-card {
+            background: #fff;
+            padding: 50px 40px;
+            border-radius: 24px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto;
+            border: 1px solid #f1f5f9;
+            transition: var(--transition);
+        }
+
+        .counseling-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.12);
+        }
+
+        .counseling-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #ec4899, #be185d);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            font-size: 2.2rem;
+            color: #fff;
+            box-shadow: 0 10px 30px rgba(236, 72, 153, 0.3);
+        }
+
+        .counseling-card h3 {
+            font-weight: 700;
+            font-size: 1.5rem;
+            margin-bottom: 12px;
+            color: var(--dark);
+        }
+
+        .counseling-card p {
+            color: var(--gray);
+            margin: 0;
+            font-size: 1rem;
+        }
+
+        /* FOOTER */
+        #footer {
+            background: var(--dark);
+            color: #94a3b8;
+            padding: 80px 0 0;
+        }
+
+        #footer h3 {
+            color: #fff;
+            font-weight: 700;
+            margin-bottom: 25px;
+            font-size: 1.3rem;
+        }
+
+        #footer p {
+            line-height: 1.8;
+            margin-bottom: 10px;
+        }
+
+        #footer ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        #footer ul li {
+            margin-bottom: 12px;
+        }
+
+        #footer ul li a {
+            color: #94a3b8;
+            text-decoration: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        #footer ul li a:hover {
+            color: var(--secondary);
+            padding-left: 5px;
+        }
+
+        #footer ul li a i {
+            font-size: 0.8rem;
+            color: var(--primary);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            width: 42px;
+            height: 42px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            text-decoration: none;
+            transition: var(--transition);
+            font-size: 1.1rem;
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            margin-top: 50px;
+            padding: 25px 0;
+            text-align: center;
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+
+        /* BACK TO TOP */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: #fff;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 20px rgba(30, 64, 175, 0.3);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px);
+            transition: var(--transition);
+            z-index: 999;
+        }
+
+        .back-to-top.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(30, 64, 175, 0.4);
+        }
+
+        /* SCROLL REVEAL */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 991px) {
+            #page-title h1 { font-size: 2.2rem; }
+            .section-title h2 { font-size: 1.8rem; }
+            #ppdb h2 { font-size: 2rem; }
+        }
+
+        @media (max-width: 767px) {
+            #page-title { padding: 120px 0 50px; }
+            #page-title h1 { font-size: 1.8rem; }
+            .lab-card img { height: 250px; }
+            .elearning-card { padding: 35px 25px; }
+            .counseling-card { padding: 35px 25px; }
+            .library-img { margin-bottom: 20px; }
+            #ppdb { padding: 60px 20px; }
+            #ppdb h2 { font-size: 1.6rem; }
+        }
+
+        @media (max-width: 575px) {
+            .navbar-brand { font-size: 1.2rem; }
+            .section-title h2 { font-size: 1.5rem; }
+            .card-pattern { padding: 30px 20px; }
+            .extra-item { padding: 25px 10px; }
+            .extra-icon { width: 50px; height: 50px; font-size: 1.2rem; }
+            .extra-item h4 { font-size: 0.9rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html"><i class="bi bi-mortarboard-fill"></i> SMK N 3 GUNUNGSITOLI</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="services.html">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html#gallery">Gallery</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html#news">News</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html#teachers">Teachers</a></li>
+                    <li class="nav-item"><a class="nav-link btn-ppdb" href="#ppdb">PPDB</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section id="page-title">
+        <div class="container">
+            <h1>Layanan & Program Sekolah</h1>
+            <p>Sekolah kami menyediakan berbagai layanan pendidikan dan program unggulan.</p>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+                    <li class="breadcrumb-item active">Services</li>
+                </ol>
+            </nav>
+        </div>
+    </section>
+
+    <section id="education-program">
+        <div class="container">
+            <div class="section-title text-center reveal"><h2>Program Pendidikan</h2></div>
+            <div class="row g-4">
+                <div class="col-md-4 reveal"><div class="card-pattern"><div class="card-icon"><i class="bi bi-journal-bookmark-fill"></i></div><h3>Kurikulum Merdeka</h3><p>Pembelajaran aktif yang berpusat pada peserta didik.</p></div></div>
+                <div class="col-md-4 reveal"><div class="card-pattern"><div class="card-icon"><i class="bi bi-laptop-fill"></i></div><h3>Berbasis Teknologi</h3><p>Pemanfaatan media digital dalam kegiatan belajar mengajar.</p></div></div>
+                <div class="col-md-4 reveal"><div class="card-pattern"><div class="card-icon"><i class="bi bi-heart-fill"></i></div><h3>Pendidikan Karakter</h3><p>Membentuk siswa yang disiplin, jujur, dan bertanggung jawab.</p></div></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="departments">
+        <div class="container">
+            <div class="section-title text-center reveal"><h2>Jurusan</h2></div>
+            <div class="row g-4">
+                <div class="col-md-4 reveal"><div class="dept-card"><div class="dept-img"><i class="bi bi-hdd-network-fill"></i></div><div class="dept-body"><h3>TKJ</h3><p>Mempelajari jaringan komputer dan administrasi server.</p></div></div></div>
+                <div class="col-md-4 reveal"><div class="dept-card"><div class="dept-img" style="background: linear-gradient(135deg, #fce7f3, #fbcfe8);"><i class="bi bi-palette-fill" style="color: #be185d;"></i></div><div class="dept-body"><h3>MP </h3><p>Mengembangkan kemampuan dalm manajemen ,baik dalam surat menyurat maupun dalam keungan.</p></div></div></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="laboratory">
+        <div class="container">
+            <div class="section-title text-center reveal"><h2>Laboratorium</h2></div>
+            <div class="row g-4">
+                <div class="col-md-6 reveal"><div class="lab-card"><img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=800&h=500&fit=crop" alt="Lab Komputer jurusan TKJ"><div class="lab-overlay"><h3>Lab Komputer</h3><p>Praktik pemrograman dan jaringan.</p></div></div></div>
+                <div class="col-md-6 reveal"><div class="lab-card"><img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=800&h=500&fit=crop" alt="Lab komputer MP"><div class="lab-overlay"><h3>Lab IPA</h3><p>Praktikum dalam mengetik surat dan surat menyurat.</p></div></div></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="library">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6 reveal"><img src="https://images.unsplash.com/photo-1521587760476-6c12a4b040da?w=800&h=500&fit=crop" alt="Perpustakaan" class="library-img"></div>
+                <div class="col-lg-6 reveal">
+                    <div class="section-title"><h2>Perpustakaan</h2></div>
+                    <p class="library-text">Perpustakaan menyediakan koleksi buku, ruang baca nyaman, dan layanan digital.</p>
+                    <ul class="feature-list">
+                        <li><i class="bi bi-check-circle-fill"></i> Koleksi buku cetak dan digital</li>
+                        <li><i class="bi bi-check-circle-fill"></i> Ruang baca nyaman dengan AC</li>
+                        <li><i class="bi bi-check-circle-fill"></i> Layanan perpustakaan digital</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="extracurricular">
+        <div class="container">
+            <div class="section-title text-center reveal"><h2>Ekstrakurikuler</h2></div>
+            <div class="row g-3">
+                <div class="col-6 col-md-4 col-lg-2 reveal"><div class="extra-item"><div class="extra-icon"><i class="bi bi-tree-fill"></i></div><h4>Pramuka</h4></div></div>
+                <div class="col-6 col-md-4 col-lg-2 reveal"><div class="extra-item"><div class="extra-icon"><i class="bi bi-flag-fill"></i></div><h4>Paskibra</h4></div></div>
+                <div class="col-6 col-md-4 col-lg-2 reveal"><div class="extra-item"><div class="extra-icon"><i class="bi bi-shield-fill"></i></div><h4>silat </h4></div></div>
+                <div class="col-6 col-md-4 col-lg-2 reveal"><div class="extra-item"><div class="extra-icon"><i class="bi bi-circle-fill"></i></div><h4>Futsal</h4></div></div>
+                <div class="col-6 col-md-4 col-lg-2 reveal"><div class="extra-item"><div class="extra-icon"><i class="bi bi-dribbble"></i></div><h4>Basket</h4></div></div>
+                <div class="col-6 col-md-4 col-lg-2 reveal"><div class="extra-item"><div class="extra-icon"><i class="bi bi-triangle-fill"></i></div><h4>Voli</h4></div></div>
+                <div class="col-6 col-md-4 col-lg-2 reveal"><div class="extra-item"><div class="extra-icon"><i class="bi bi-music-note-beamed"></i></div><h4>seni musik </h4></div></div>
+                <div class="col-6 col-md-4 col-lg-2 reveal"><div class="extra-item"><div class="extra-icon"><i class="bi bi-palette-fill"></i></div><h4>seni lukis</h4></div></div>
+                <div class="col-6 col-md-4 col-lg-2 reveal"><div class="extra-item"><div class="extra-icon"><i class="bi bi-star-fill"></i></div><h4>Seni Tari</h4></div></div>
+                <div class="col-6 col-md-4 col-lg-2 reveal"><div class="extra-item"><div class="extra-icon"><i class="bi bi-mic-fill"></i></div><h4>Paduan Suara</h4></div></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="ppdb">
+        <div class="container">
+            <div class="reveal">
+                <h2>Penerimaan Peserta Didik Baru</h2>
+                <p>Pendaftaran peserta didik baru telah dibuka. Jadilah bagian dari keluarga besar kami!</p>
+                <a href="#" class="btn-cta">Daftar PPDB</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="elearning">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8 reveal">
+                    <div class="elearning-card">
+                        <div class="elearning-icon"><i class="bi bi-globe"></i></div>
+                        <h3>E-Learning</h3>
+                        <p>Sistem pembelajaran online untuk mengakses materi dan tugas kapan saja.</p>
+                        <a href="#" class="btn-elearning">Masuk E-Learning <i class="bi bi-box-arrow-in-right ms-2"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="scholarship">
+        <div class="container">
+            <div class="section-title text-center reveal"><h2>Program Beasiswa</h2></div>
+            <div class="row g-4 justify-content-center">
+                <div class="col-md-6 col-lg-5 reveal"><div class="scholarship-card"><div class="scholarship-icon icon-prestasi"><i class="bi bi-trophy-fill"></i></div><h3>Beasiswa Prestasi</h3><p>Untuk siswa dengan prestasi akademik dan non-akademik.</p></div></div>
+                <div class="col-md-6 col-lg-5 reveal"><div class="scholarship-card"><div class="scholarship-icon icon-bantuan"><i class="bi bi-hand-thumbs-up-fill"></i></div><h3>Beasiswa Kurang Mampu</h3><p>Membantu peserta didik agar tetap bersekolah.</p></div></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="counseling">
+        <div class="container">
+            <div class="section-title text-center reveal"><h2>Bimbingan Konseling</h2></div>
+            <div class="reveal"><div class="counseling-card"><div class="counseling-icon"><i class="bi bi-chat-heart-fill"></i></div><h3>Layanan BK</h3><p>Konseling membantu siswa mengembangkan potensi dan merencanakan karier.</p></div></div>
+        </div>
+    </section>
+
+    <footer id="footer">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4"><h3>Website Sekolah</h3><p>Mewujudkan generasi yang unggul dan berprestasi.</p><div class="social-links"><a href="#"><i class="bi bi-facebook"></i></a><a href="#"><i class="bi bi-instagram"></i></a><a href="#"><i class="bi bi-youtube"></i></a><a href="#"><i class="bi bi-twitter-x"></i></a></div></div>
+                <div class="col-lg-4"><h3>Menu</h3><ul><li><a href="index.html"><i class="bi bi-chevron-right"></i> Home</a></li><li><a href="about.html"><i class="bi bi-chevron-right"></i> About</a></li><li><a href="services.html"><i class="bi bi-chevron-right"></i> Services</a></li><li><a href="contact.html"><i class="bi bi-chevron-right"></i> Contact</a></li></ul></div>
+                <div class="col-lg-4"><h3>Kontak</h3><p><i class="bi bi-geo-alt-fill me-2"></i> Jl.LAOWO,DES DAHANA TABALOHO,KOTA GUNGSITOLI ,KECAMATAN KOTA GUNUNGSITOLI.</p><p><i class="bi bi-envelope-fill me-2"></i> info@SMKN3GUNUNGSITOLI.sch.id</p><p><i class="bi bi-telephone-fill me-2"></i> (+62) 85142663855</p></div>
+            </div>
+            <div class="footer-bottom"><p>&copy; 2026 SMK N 3 GUNUNGSITOLI. All Rights Reserved.</p></div>
+        </div>
+    </footer>
+
+    <button class="back-to-top" id="backToTop" onclick="scrollToTop()"><i class="bi bi-arrow-up"></i></button>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            
+            // NAVBAR SCROLL
+            const navbar = document.querySelector('.navbar');
+            
+            function handleNavbarScroll() {
+                if (window.scrollY > 50) {
+                    navbar.style.padding = '10px 0';
+                    navbar.style.boxShadow = '0 2px 30px rgba(0, 0, 0, 0.1)';
+                } else {
+                    navbar.style.padding = '15px 0';
+                    navbar.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.05)';
+                }
+            }
+            
+            window.addEventListener('scroll', handleNavbarScroll);
+            
+            // SCROLL REVEAL
+            const revealElements = document.querySelectorAll('.reveal');
+            
+            function revealOnScroll() {
+                const windowHeight = window.innerHeight;
+                const elementVisible = 100;
+                
+                revealElements.forEach((element) => {
+                    const elementTop = element.getBoundingClientRect().top;
+                    
+                    if (elementTop < windowHeight - elementVisible) {
+                        element.classList.add('active');
+                    }
+                });
+            }
+            
+            window.addEventListener('scroll', revealOnScroll);
+            revealOnScroll();
+            
+            // BACK TO TOP
+            const backToTopBtn = document.getElementById('backToTop');
+            
+            function toggleBackToTop() {
+                if (window.scrollY > 400) {
+                    backToTopBtn.classList.add('show');
+                } else {
+                    backToTopBtn.classList.remove('show');
+                }
+            }
+            
+            window.addEventListener('scroll', toggleBackToTop);
+            
+            window.scrollToTop = function() {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            };
+            
+            // SMOOTH SCROLL
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    const href = this.getAttribute('href');
+                    
+                    if (href !== '#') {
+                        e.preventDefault();
+                        const target = document.querySelector(href);
+                        
+                        if (target) {
+                            const navHeight = navbar.offsetHeight;
+                            const targetPosition = target.getBoundingClientRect().top + window.scrollY - navHeight;
+                            
+                            window.scrollTo({
+                                top: targetPosition,
+                                behavior: 'smooth'
+                            });
+                            
+                            const navbarCollapse = document.querySelector('.navbar-collapse');
+                            if (navbarCollapse.classList.contains('show')) {
+                                navbarCollapse.classList.remove('show');
+                            }
+                        }
+                    }
+                });
+            });
+            
+            // ACTIVE NAV LINK
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('.nav-link[href^="#"]');
+            
+            function setActiveNavOnScroll() {
+                const scrollPos = window.scrollY + 100;
+                
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.offsetHeight;
+                    const sectionId = section.getAttribute('id');
+                    
+                    if (scrollPos >= sectionTop && scrollPos < sectionTop + sectionHeight) {
+                        navLinks.forEach(link => {
+                            link.classList.remove('active');
+                            if (link.getAttribute('href') === '#' + sectionId) {
+                                link.classList.add('active');
+                            }
+                        });
+                    }
+                });
+            }
+            
+            window.addEventListener('scroll', setActiveNavOnScroll);
+            
+            // PRELOADER
+            window.addEventListener('load', function() {
+                document.body.style.opacity = '0';
+                document.body.style.transition = 'opacity 0.3s ease';
+                
+                setTimeout(() => {
+                    document.body.style.opacity = '1';
+                }, 100);
+            });
+            
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1336 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website Resmi Sekolah - Mencetak Generasi Unggul</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #1e40af;
+            --primary-dark: #1e3a8a;
+            --secondary: #f59e0b;
+            --accent: #10b981;
+            --dark: #0f172a;
+            --light: #f8fafc;
+            --gray: #64748b;
+            --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #ffffff;
+            color: var(--dark);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.05);
+            padding: 15px 0;
+            transition: var(--transition);
+        }
+
+        .navbar-brand {
+            font-weight: 800;
+            font-size: 1.5rem;
+            color: var(--primary) !important;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .navbar-brand i {
+            font-size: 1.8rem;
+            color: var(--secondary);
+        }
+
+        .nav-link {
+            font-weight: 500;
+            color: var(--dark) !important;
+            margin: 0 8px;
+            padding: 8px 16px !important;
+            border-radius: 8px;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--primary) !important;
+            background: rgba(30, 64, 175, 0.08);
+        }
+
+        .btn-ppdb {
+            background: linear-gradient(135deg, var(--secondary), #d97706);
+            color: #fff !important;
+            font-weight: 600;
+            padding: 10px 24px !important;
+            border-radius: 50px;
+            box-shadow: 0 4px 15px rgba(245, 158, 11, 0.3);
+        }
+
+        .btn-ppdb:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(245, 158, 11, 0.4);
+            color: #fff !important;
+        }
+
+        #hero {
+            padding: 140px 0 80px;
+            background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 50%, #bfdbfe 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        #hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(30, 64, 175, 0.08) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .hero-content h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--dark);
+            line-height: 1.2;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-content p {
+            font-size: 1.1rem;
+            color: var(--gray);
+            margin-bottom: 30px;
+            max-width: 90%;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn-custom-primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: #fff;
+            padding: 14px 32px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-block;
+            transition: var(--transition);
+            box-shadow: 0 4px 20px rgba(30, 64, 175, 0.3);
+            border: none;
+        }
+
+        .btn-custom-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(30, 64, 175, 0.4);
+            color: #fff;
+        }
+
+        .btn-custom-outline {
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            padding: 14px 32px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-block;
+            transition: var(--transition);
+            background: transparent;
+        }
+
+        .btn-custom-outline:hover {
+            background: var(--primary);
+            color: #fff;
+            transform: translateY(-3px);
+        }
+
+        .hero-image {
+            position: relative;
+        }
+
+        .hero-image img {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            transition: var(--transition);
+        }
+
+        .hero-image img:hover {
+            transform: scale(1.02);
+        }
+
+        .floating-badge {
+            position: absolute;
+            bottom: 30px;
+            left: -30px;
+            background: #fff;
+            padding: 20px 25px;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .floating-badge i {
+            font-size: 2rem;
+            color: var(--secondary);
+        }
+
+        .floating-badge h4 {
+            font-weight: 800;
+            color: var(--primary);
+            margin: 0;
+            font-size: 1.5rem;
+        }
+
+        .floating-badge p {
+            margin: 0;
+            font-size: 0.85rem;
+            color: var(--gray);
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-weight: 800;
+            font-size: 2.2rem;
+            color: var(--dark);
+            margin-bottom: 10px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 2px;
+        }
+
+        .section-title p {
+            color: var(--gray);
+            font-size: 1rem;
+            margin-top: 20px;
+        }
+
+        #welcome {
+            padding: 80px 0;
+            background: #fff;
+        }
+
+        .welcome-card {
+            background: linear-gradient(135deg, #f8fafc, #f1f5f9);
+            padding: 50px 40px;
+            border-radius: 24px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .welcome-card::before {
+            content: '\201C';
+            position: absolute;
+            top: 20px;
+            left: 30px;
+            font-size: 6rem;
+            color: rgba(30, 64, 175, 0.1);
+            font-family: Georgia, serif;
+            line-height: 1;
+        }
+
+        .welcome-img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #fff;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            margin-bottom: 25px;
+        }
+
+        .welcome-text {
+            font-size: 1.1rem;
+            font-style: italic;
+            color: var(--gray);
+            margin-bottom: 25px;
+            line-height: 1.8;
+            position: relative;
+            z-index: 1;
+        }
+
+        .welcome-signature {
+            font-weight: 700;
+            color: var(--dark);
+            font-size: 1.1rem;
+        }
+
+        .welcome-role {
+            color: var(--primary);
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        #profile {
+            padding: 60px 0;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            text-align: center;
+            color: #fff;
+        }
+
+        #profile h2 {
+            color: #fff;
+        }
+
+        #profile h2::after {
+            background: var(--secondary);
+        }
+
+        #profile p {
+            max-width: 700px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+            opacity: 0.95;
+        }
+
+        #program {
+            padding: 80px 0;
+            background: #fff;
+        }
+
+        .card-pattern {
+            background: #fff;
+            padding: 40px 30px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.06);
+            border: 1px solid #f1f5f9;
+            transition: var(--transition);
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-pattern::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            transform: scaleX(0);
+            transition: var(--transition);
+        }
+
+        .card-pattern:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-pattern:hover::before {
+            transform: scaleX(1);
+        }
+
+        .card-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #eff6ff, #dbeafe);
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 1.8rem;
+            color: var(--primary);
+            transition: var(--transition);
+        }
+
+        .card-pattern:hover .card-icon {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: #fff;
+            transform: rotateY(360deg);
+        }
+
+        .card-pattern h3 {
+            font-weight: 700;
+            font-size: 1.3rem;
+            margin-bottom: 12px;
+            color: var(--dark);
+        }
+
+        .card-pattern p {
+            color: var(--gray);
+            font-size: 0.95rem;
+        }
+
+        #facilities {
+            padding: 80px 0;
+            background: #f8fafc;
+        }
+
+        .facility-card {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: var(--transition);
+        }
+
+        .facility-card img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .facility-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(15, 23, 42, 0.9), transparent);
+            padding: 40px 20px 20px;
+            transition: var(--transition);
+        }
+
+        .facility-overlay h3 {
+            color: #fff;
+            font-weight: 700;
+            margin: 0;
+            transform: translateY(10px);
+            transition: var(--transition);
+        }
+
+        .facility-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .facility-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .facility-card:hover .facility-overlay h3 {
+            transform: translateY(0);
+        }
+
+        #news {
+            padding: 80px 0;
+            background: #fff;
+        }
+
+        .news-card {
+            background: #fff;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.06);
+            border: 1px solid #f1f5f9;
+            transition: var(--transition);
+            height: 100%;
+        }
+
+        .news-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .news-image {
+            height: 200px;
+            background: linear-gradient(135deg, #dbeafe, #bfdbfe);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.5rem;
+            color: var(--primary);
+        }
+
+        .news-body {
+            padding: 25px;
+        }
+
+        .news-date {
+            display: inline-block;
+            background: #eff6ff;
+            color: var(--primary);
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .news-body h3 {
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+
+        .news-body p {
+            color: var(--gray);
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+        }
+
+        .read-more {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: var(--transition);
+        }
+
+        .read-more:hover {
+            color: var(--primary-dark);
+            gap: 10px;
+        }
+
+        .read-more i {
+            transition: var(--transition);
+        }
+
+        #gallery {
+            padding: 80px 0;
+            background: #f8fafc;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: var(--transition);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(30, 64, 175, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .gallery-overlay i {
+            color: #fff;
+            font-size: 2.5rem;
+            transform: scale(0);
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-item:hover .gallery-overlay i {
+            transform: scale(1);
+        }
+
+        .lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .lightbox.active {
+            display: flex;
+        }
+
+        .lightbox img {
+            max-width: 90%;
+            max-height: 90vh;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            animation: zoomIn 0.3s ease;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 30px;
+            right: 40px;
+            color: #fff;
+            font-size: 3rem;
+            cursor: pointer;
+            transition: var(--transition);
+            line-height: 1;
+        }
+
+        .lightbox-close:hover {
+            color: var(--secondary);
+            transform: rotate(90deg);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes zoomIn {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        #testimonials {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #eff6ff, #dbeafe);
+        }
+
+        .testimonial-card {
+            background: #fff;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.06);
+            position: relative;
+            transition: var(--transition);
+            height: 100%;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .testimonial-card::before {
+            content: '\201C';
+            position: absolute;
+            top: 20px;
+            left: 25px;
+            font-size: 4rem;
+            color: rgba(30, 64, 175, 0.1);
+            font-family: Georgia, serif;
+            line-height: 1;
+        }
+
+        .testimonial-text {
+            font-size: 1.05rem;
+            color: var(--gray);
+            margin-bottom: 25px;
+            line-height: 1.7;
+            position: relative;
+            z-index: 1;
+        }
+
+        .testimonial-author {
+            font-weight: 700;
+            color: var(--dark);
+            font-size: 1.1rem;
+        }
+
+        .testimonial-year {
+            color: var(--primary);
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        #cta {
+            padding: 100px 0;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            text-align: center;
+            color: #fff;
+            position: relative;
+            overflow: hidden;
+        }
+
+        #cta::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        #cta h2 {
+            font-weight: 800;
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        #cta p {
+            font-size: 1.1rem;
+            opacity: 0.95;
+            margin-bottom: 30px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            position: relative;
+        }
+
+        .btn-cta {
+            background: linear-gradient(135deg, var(--secondary), #d97706);
+            color: #fff;
+            padding: 16px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            display: inline-block;
+            transition: var(--transition);
+            box-shadow: 0 4px 20px rgba(245, 158, 11, 0.3);
+            position: relative;
+            border: none;
+        }
+
+        .btn-cta:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 30px rgba(245, 158, 11, 0.4);
+            color: #fff;
+        }
+
+        #footer {
+            background: var(--dark);
+            color: #94a3b8;
+            padding: 80px 0 0;
+        }
+
+        #footer h3 {
+            color: #fff;
+            font-weight: 700;
+            margin-bottom: 25px;
+            font-size: 1.3rem;
+        }
+
+        #footer p {
+            line-height: 1.8;
+            margin-bottom: 10px;
+        }
+
+        #footer ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        #footer ul li {
+            margin-bottom: 12px;
+        }
+
+        #footer ul li a {
+            color: #94a3b8;
+            text-decoration: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        #footer ul li a:hover {
+            color: var(--secondary);
+            padding-left: 5px;
+        }
+
+        #footer ul li a i {
+            font-size: 0.8rem;
+            color: var(--primary);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            width: 42px;
+            height: 42px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            text-decoration: none;
+            transition: var(--transition);
+            font-size: 1.1rem;
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            margin-top: 50px;
+            padding: 25px 0;
+            text-align: center;
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: #fff;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 20px rgba(30, 64, 175, 0.3);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px);
+            transition: var(--transition);
+            z-index: 999;
+        }
+
+        .back-to-top.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(30, 64, 175, 0.4);
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal:nth-child(1) { transition-delay: 0.1s; }
+        .reveal:nth-child(2) { transition-delay: 0.2s; }
+        .reveal:nth-child(3) { transition-delay: 0.3s; }
+        .reveal:nth-child(4) { transition-delay: 0.4s; }
+
+        @media (max-width: 991px) {
+            .hero-content h1 { font-size: 2.2rem; }
+            .floating-badge { left: 10px; bottom: 10px; padding: 15px 20px; }
+            .section-title h2 { font-size: 1.8rem; }
+            #cta h2 { font-size: 2rem; }
+        }
+
+        @media (max-width: 767px) {
+            #hero { padding: 120px 0 60px; }
+            .hero-content h1 { font-size: 1.8rem; }
+            .hero-content p { font-size: 1rem; }
+            .btn-custom-primary, .btn-custom-outline { padding: 12px 24px; font-size: 0.9rem; }
+            .floating-badge { position: relative; left: 0; bottom: 0; margin-top: 20px; display: inline-flex; }
+            .welcome-card { padding: 30px 20px; }
+            .facility-card img { height: 220px; }
+            .gallery-item img { height: 200px; }
+            .testimonial-card { padding: 30px 20px; }
+            #cta { padding: 60px 20px; }
+            #cta h2 { font-size: 1.6rem; }
+            .lightbox-close { top: 15px; right: 20px; font-size: 2rem; }
+        }
+
+        @media (max-width: 575px) {
+            .navbar-brand { font-size: 1.2rem; }
+            .section-title h2 { font-size: 1.5rem; }
+            .card-pattern { padding: 30px 20px; }
+            .news-image { height: 160px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="bi bi-mortarboard-fill"></i> SMK N 3 GUNUNGSITOLI
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#gallery">Gallery</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#news">News</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html#teachers">Teachers</a></li>
+                    <li class="nav-item"><a class="nav-link btn-ppdb" href="#cta">PPDB</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section id="hero">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 hero-content">
+                    <h1>Selamat Datang di Website Resmi Sekolah</h1>
+                    <p>Mewujudkan peserta didik yang berprestasi, berkarakter, kreatif, dan siap menghadapi masa depan dengan pembelajaran berbasis teknologi modern.</p>
+                    <div class="hero-buttons">
+                        <a href="#cta" class="btn-custom-primary">Daftar PPDB</a>
+                        <a href="#profile" class="btn-custom-outline">Profil Sekolah</a>
+                    </div>
+                </div>
+                <div class="col-lg-6 hero-image">
+                    <img src="foto2.jpeg" alt="Gedung Sekolah">
+                    <div class="floating-badge">
+                        <i class="bi bi-trophy-fill"></i>
+                        <div><h4>500+</h4><p>Prestasi Nasional</p></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SAMBUTAN -->
+    <section id="welcome">
+        <div class="container">
+            <div class="section-title reveal"><h2>Sambutan Kepala Sekolah</h2><p>Kata sambutan dari pemimpin kami</p></div>
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="welcome-card text-center reveal">
+                        <img src="foto1.jpeg" alt="Kepala Sekolah" class="welcome-img">
+                        <p class="welcome-text">"Selamat datang di website resmi sekolah kami. Website ini dibuat sebagai media informasi, komunikasi, dan publikasi berbagai kegiatan sekolah. Semoga dapat memberikan manfaat bagi seluruh masyarakat."</p>
+                        <div class="welcome-signature">MELIANUS TELAUMBANUA ,S.Pd </div>
+                        <div class="welcome-role">Kepala Sekolah</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROFIL SINGKAT -->
+    <section id="profile">
+        <div class="container">
+            <div class="section-title reveal"><h2>Profil Singkat</h2></div>
+            <p class="reveal">SMK Negeri 3 Gunungsitoli adalah sekolah kejuruan negeri di Jl. Laowo, Desa Dahana, Kecamatan Gunungsitoli, Kota Gunungsitoli, Sumatera Utara (NPSN: 10264644). Sekolah ini dipimpin oleh Melinus Telaumbanua dan mengantongi nilai akreditasi B berdasarkan SK Nomor 108/BAN-PDM/SK/2023..</p>
+        </div>
+    </section>
+
+    <!-- PROGRAM UNGGULAN -->
+    <section id="program">
+        <div class="container">
+            <div class="section-title reveal"><h2>Program Unggulan</h2><p>Berbagai program terbaik untuk mengembangkan potensi siswa</p></div>
+            <div class="row g-4">
+                <div class="col-md-4 reveal"><div class="card-pattern"><div class="card-icon"><i class="bi bi-laptop"></i></div><h3>Akademik Berkualitas</h3><p>Pembelajaran berbasis teknologi dan kurikulum terbaru.</p></div></div>
+                <div class="col-md-4 reveal"><div class="card-pattern"><div class="card-icon"><i class="bi bi-palette"></i></div><h3>Ekstrakurikuler</h3><p>Beragam kegiatan untuk mengembangkan bakat dan minat siswa.</p></div></div>
+                <div class="col-md-4 reveal"><div class="card-pattern"><div class="card-icon"><i class="bi bi-heart"></i></div><h3>Pendidikan Karakter</h3><p>Membentuk siswa yang disiplin, jujur, dan bertanggung jawab.</p></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FASILITAS -->
+    <section id="facilities">
+        <div class="container">
+            <div class="section-title reveal"><h2>Fasilitas Sekolah</h2><p>Fasilitas untuk mendukung proses pembelajaran</p></div>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3 reveal"><div class="facility-card"><img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=600&h=400&fit=crop" alt="Laboratorium"><div class="facility-overlay"><h3>Laboratorium</h3></div></div></div>
+                <div class="col-md-6 col-lg-3 reveal"><div class="facility-card"><img src="https://images.unsplash.com/photo-1521587760476-6c12a4b040da?w=600&h=400&fit=crop" alt="Perpustakaan"><div class="facility-overlay"><h3>Perpustakaan</h3></div></div></div>
+                <div class="col-md-6 col-lg-3 reveal"><div class="facility-card"><img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=600&h=400&fit=crop" alt="Lapangan"><div class="facility-overlay"><h3>Lapangan Olahraga</h3></div></div></div>
+                <div class="col-md-6 col-lg-3 reveal"><div class="facility-card"><img src="foto7.jpeg" alt="Ruang Kelas"><div class="facility-overlay"><h3>Ruang Kelas </h3></div></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BERITA -->
+    <section id="news">
+        <div class="container">
+            <div class="section-title reveal"><h2>Berita Terbaru</h2><p>Ikuti perkembangan terbaru dari kegiatan sekolah</p></div>
+            <div class="row g-4">
+                <div class="col-md-4 reveal">
+                    <div class="news-card">
+                        <div class="news-image"><i class="bi bi-journal-check"></i></div>
+                        <div class="news-body"><span class="news-date">15 april 2026</span><h3>PPDB Dibuka</h3><p>Informasi lengkap PPDB Tahun Ajaran Baru.</p><a href="https://www.facebook.com/61578434627776/posts/122178557240947820/?app=fbl" class="read-more">Baca Selengkapnya <i class="bi bi-arrow-right"></i></a></div>
+                    </div>
+                </div>
+                <div class="col-md-4 reveal">
+                    <div class="news-card">
+                        <div class="news-image" style="background: linear-gradient(135deg, #fef3c7, #fde68a);"><i class="bi bi-award" style="color: #d97706;"></i></div>
+                        <div class="news-body"><span class="news-date">10 Jan 2026</span><h3>Prestasi Nasional</h3><p>Siswa raih prestasi di bidang akademik dan olahraga.</p><a href="#" class="read-more">Baca Selengkapnya <i class="bi bi-arrow-right"></i></a></div>
+                    </div>
+                </div>
+                <div class="col-md-4 reveal">
+                    <div class="news-card">
+                        <div class="news-image" style="background: linear-gradient(135deg, #d1fae5, #a7f3d0);"><i class="bi bi-heart-pulse" style="color: #059669;"></i></div>
+                        <div class="news-body"><span class="news-date">5 Jan 2026</span><h3>Bakti Sosial</h3><p>Siswa bersama guru melaksanakan kegiatan sosial.</p><a href="#" class="read-more">Baca Selengkapnya <i class="bi bi-arrow-right"></i></a></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALERI -->
+    <section id="gallery">
+        <div class="container">
+            <div class="section-title reveal"><h2>Galeri Sekolah</h2><p>Dokumentasi kegiatan dan momen berharga</p></div>
+            <div class="row g-3">
+                <div class="col-6 col-md-4 reveal"><div class="gallery-item" onclick="openLightbox(this)"><img src="foto15.jpeg" alt="Galeri 1"><div class="gallery-overlay"><i class="bi bi-zoom-in"></i></div></div></div>
+                <div class="col-6 col-md-4 reveal"><div class="gallery-item" onclick="openLightbox(this)"><img src="foto16.jpeg" alt="Galeri 2"><div class="gallery-overlay"><i class="bi bi-zoom-in"></i></div></div></div>
+                <div class="col-6 col-md-4 reveal"><div class="gallery-item" onclick="openLightbox(this)"><img src="foto17.jpeg" alt="Galeri 3"><div class="gallery-overlay"><i class="bi bi-zoom-in"></i></div></div></div>
+                <div class="col-6 col-md-4 reveal"><div class="gallery-item" onclick="openLightbox(this)"><img src="foto18.jpeg" alt="Galeri 4"><div class="gallery-overlay"><i class="bi bi-zoom-in"></i></div></div></div>
+                <div class="col-6 col-md-4 reveal"><div class="gallery-item" onclick="openLightbox(this)"><img src="foto19.jpeg" alt="Galeri 5"><div class="gallery-overlay"><i class="bi bi-zoom-in"></i></div></div></div>
+                <div class="col-6 col-md-4 reveal"><div class="gallery-item" onclick="openLightbox(this)"><img src="foto20.jpeg" alt="Galeri 6"><div class="gallery-overlay"><i class="bi bi-zoom-in"></i></div></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+        <span class="lightbox-close">&times;</span>
+        <img src="" alt="Lightbox" id="lightbox-img">
+    </div>
+
+    <!-- TESTIMONI -->
+    <section id="testimonials">
+        <div class="container">
+            <div class="section-title reveal"><h2>Testimoni Alumni</h2><p>Apa kata mereka tentang pengalaman bersekolah</p></div>
+            <div class="row g-4 justify-content-center">
+                <div class="col-md-6 reveal">
+                    <div class="testimonial-card">
+                        <p class="testimonial-text">"Sekolah ini memberikan pengalaman belajar yang luar biasa."</p>
+                        <div class="testimonial-author">dewi agata zebua</div>
+                        <div class="testimonial-year">Alumni 2025</div>
+                    </div>
+                </div>
+                <div class="col-md-6 reveal">
+                    <div class="testimonial-card">
+                        <p class="testimonial-text">"Guru-gurunya sangat mendukung perkembangan siswa."</p>
+                        <div class="testimonial-author">marni saleh zega</div>
+                        <div class="testimonial-year">Alumni 2023</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section id="cta">
+        <div class="container">
+            <div class="reveal">
+                <h2>Bergabung Bersama Kami</h2>
+                <p>Jadilah bagian dari sekolah yang unggul dalam prestasi, karakter, dan teknologi.</p>
+                <a href="#" class="btn-cta">Daftar Sekarang</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer id="footer">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <h3>Website Sekolah</h3>
+                    <p>Mencetak generasi yang cerdas, berkarakter, dan berprestasi.</p>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/profile.php?id=61578434627776  "><i class="bi bi-facebook"></i></a>
+                        <a href="https://www.instagram.com/smkn3gunungsitoli?igsh=MTJiaDU5dDAoeWVuMA=="><i class="bi bi-instagram"></i></a>
+                        <a href="https://www.youtube.com/@smkn3gunungsitoli?si=wLgUYfyCtJEf58"><i class="bi bi-youtube"></i></a>
+                        <a href="https://www.tiktok.com/smk.negeri.3.gunu?_r=1&_t=ZS-98kyg6U8qG5"><i class="bi bi-tiktok"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <h3>Menu</h3>
+                    <ul>
+                        <li><a href="index.html"><i class="bi bi-chevron-right"></i> Home</a></li>
+                        <li><a href="about.html"><i class="bi bi-chevron-right"></i> About</a></li>
+                        <li><a href="services.html"><i class="bi bi-chevron-right"></i> Services</a></li>
+                        <li><a href="contact.html"><i class="bi bi-chevron-right"></i> Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4">
+                    <h3>Kontak</h3>
+                    <p><i class="bi bi-geo-alt-fill me-2"></i> Jl. LAOWO,DESA DAHANA ,KECAMATAN GUNUNGSITOLI ,KOTA GUNUNGSITOLI .</p>
+                    <p><i class="bi bi-envelope-fill me-2"></i> info@SMK N 3 GUNUNGSITOLI.sch.id</p>
+                    <p><i class="bi bi-telephone-fill me-2"></i> 085142336855</p>
+                </div>
+            </div>
+            <div class="footer-bottom"><p>&copy; 2026 Website Resmi Sekolah. SMK N 3 GUNUNGSITOLI.</p></div>
+        </div>
+    </footer>
+
+    <button class="back-to-top" id="backToTop" onclick="scrollToTop()"><i class="bi bi-arrow-up"></i></button>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            
+            const navbar = document.querySelector('.navbar');
+            
+            function handleNavbarScroll() {
+                if (window.scrollY > 50) {
+                    navbar.style.padding = '10px 0';
+                    navbar.style.boxShadow = '0 2px 30px rgba(0, 0, 0, 0.1)';
+                } else {
+                    navbar.style.padding = '15px 0';
+                    navbar.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.05)';
+                }
+            }
+            
+            window.addEventListener('scroll', handleNavbarScroll);
+            
+            const revealElements = document.querySelectorAll('.reveal');
+            
+            function revealOnScroll() {
+                const windowHeight = window.innerHeight;
+                const elementVisible = 100;
+                
+                revealElements.forEach((element) => {
+                    const elementTop = element.getBoundingClientRect().top;
+                    
+                    if (elementTop < windowHeight - elementVisible) {
+                        element.classList.add('active');
+                    }
+                });
+            }
+            
+            window.addEventListener('scroll', revealOnScroll);
+            revealOnScroll();
+            
+            const backToTopBtn = document.getElementById('backToTop');
+            
+            function toggleBackToTop() {
+                if (window.scrollY > 400) {
+                    backToTopBtn.classList.add('show');
+                } else {
+                    backToTopBtn.classList.remove('show');
+                }
+            }
+            
+            window.addEventListener('scroll', toggleBackToTop);
+            
+            window.scrollToTop = function() {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            };
+            
+            window.openLightbox = function(element) {
+                const img = element.querySelector('img');
+                const lightbox = document.getElementById('lightbox');
+                const lightboxImg = document.getElementById('lightbox-img');
+                
+                if (img && lightbox && lightboxImg) {
+                    lightboxImg.src = img.src;
+                    lightboxImg.alt = img.alt;
+                    lightbox.classList.add('active');
+                    document.body.style.overflow = 'hidden';
+                }
+            };
+            
+            window.closeLightbox = function() {
+                const lightbox = document.getElementById('lightbox');
+                
+                if (lightbox) {
+                    lightbox.classList.remove('active');
+                    document.body.style.overflow = '';
+                }
+            };
+            
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    closeLightbox();
+                }
+            });
+            
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    const href = this.getAttribute('href');
+                    
+                    if (href !== '#') {
+                        e.preventDefault();
+                        const target = document.querySelector(href);
+                        
+                        if (target) {
+                            const navHeight = navbar.offsetHeight;
+                            const targetPosition = target.getBoundingClientRect().top + window.scrollY - navHeight;
+                            
+                            window.scrollTo({
+                                top: targetPosition,
+                                behavior: 'smooth'
+                            });
+                            
+                            const navbarCollapse = document.querySelector('.navbar-collapse');
+                            if (navbarCollapse.classList.contains('show')) {
+                                navbarCollapse.classList.remove('show');
+                            }
+                        }
+                    }
+                });
+            });
+            
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('.nav-link[href^="#"]');
+            
+            function setActiveNavOnScroll() {
+                const scrollPos = window.scrollY + 100;
+                
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.offsetHeight;
+                    const sectionId = section.getAttribute('id');
+                    
+                    if (scrollPos >= sectionTop && scrollPos < sectionTop + sectionHeight) {
+                        navLinks.forEach(link => {
+                            link.classList.remove('active');
+                            if (link.getAttribute('href') === '#' + sectionId) {
+                                link.classList.add('active');
+                            }
+                        });
+                    }
+                });
+            }
+            
+            window.addEventListener('scroll', setActiveNavOnScroll);
+            
+            const heroImage = document.querySelector('.hero-image img');
+            
+            if (heroImage) {
+                window.addEventListener('scroll', function() {
+                    const scrolled = window.scrollY;
+                    if (scrolled < 600) {
+                        heroImage.style.transform = `translateY(${scrolled * 0.1}px)`;
+                    }
+                });
+            }
+            
+            function animateCounter() {
+                const badge = document.querySelector('.floating-badge h4');
+                if (!badge) return;
+                
+                const target = 500;
+                const duration = 2000;
+                const start = 0;
+                const increment = target / (duration / 16);
+                let current = start;
+                
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= target) {
+                        current = target;
+                        clearInterval(timer);
+                    }
+                    badge.textContent = Math.floor(current) + '+';
+                }, 16);
+            }
+            
+            const heroObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        animateCounter();
+                        heroObserver.disconnect();
+                    }
+                });
+            }, { threshold: 0.5 });
+            
+            const heroSection = document.getElementById('hero');
+            if (heroSection) {
+                heroObserver.observe(heroSection);
+            }
+            
+            const newsCards = document.querySelectorAll('.news-card');
+            
+            newsCards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.borderColor = 'rgba(30, 64, 175, 0.2)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.borderColor = '#f1f5f9';
+                });
+            });
+            
+            window.addEventListener('load', function() {
+                document.body.style.opacity = '0';
+                document.body.style.transition = 'opacity 0.3s ease';
+                
+                setTimeout(() => {
+                    document.body.style.opacity = '1';
+                }, 100);
+            });
+            
+        });
+    </script>
+</body>
+</html>
